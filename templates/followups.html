@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}Predictive Follow-up | MeetFlow{% endblock %}{% block content %}
+<h1 class="h2 mb-2">Predictive Task Follow-up</h1><p class="text-muted">Risk is calculated from the deadline and current task status using explainable rules.</p>
+<div class="card"><div class="card-body"><div class="table-responsive"><table class="table"><thead><tr><th>Task</th><th>Deadline</th><th>Status</th><th>Risk</th><th>Recommendation</th></tr></thead><tbody>
+{% for row in rows %}<tr><td>{{ row.task.task_title }}</td><td>{{ row.task.deadline }}</td><td>{{ row.task.status }}</td><td><span class="badge {% if row.risk in ['Overdue','High'] %}text-bg-danger{% elif row.risk=='Medium' %}text-bg-warning{% else %}text-bg-success{% endif %}">{{ row.risk }}</span></td><td>{{ row.recommendation }}</td></tr>{% else %}<tr><td colspan="5">No action items available. Add tasks first.</td></tr>{% endfor %}</tbody></table></div></div></div>{% endblock %}

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block title %}Dashboard | MeetFlow{% endblock %}{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4"><div><h1 class="h2">Dashboard</h1><p class="text-muted mb-0">Your meeting workspace at a glance.</p></div><a class="btn btn-primary" href="{{ url_for('meetings') }}">+ New meeting</a></div>
+<div class="row g-3"><div class="col-md-3"><div class="stat"><span>Meetings</span><strong>{{ meeting_count }}</strong></div></div>
+<div class="col-md-3"><div class="stat"><span>Total tasks</span><strong>{{ counts.total }}</strong></div></div>
+<div class="col-md-3"><div class="stat"><span>Completed</span><strong>{{ counts.completed }}</strong></div></div>
+<div class="col-md-3"><div class="stat"><span>Overdue</span><strong>{{ counts.overdue }}</strong></div></div></div>
+<div class="card mt-4"><div class="card-body"><h5>Project modules</h5><div class="row"><div class="col-md-4"><h6>1. Smart Meeting Intelligence</h6><p class="text-muted">Schedule meetings and save minutes.</p></div><div class="col-md-4"><h6>2. Intelligent Action-Item Mining</h6><p class="text-muted">Extract actions and assign ownership.</p></div><div class="col-md-4"><h6>3. Predictive Task Follow-up</h6><p class="text-muted">Identify deadline risks and next steps.</p></div></div></div></div>{% endblock %}
